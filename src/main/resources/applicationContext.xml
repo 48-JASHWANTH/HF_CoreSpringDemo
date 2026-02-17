@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="msg" class="java.lang.String">
+        <constructor-arg value="Hello from XML Configuration!!!"/>
+    </bean>
+    <bean id="HelloBean" class="org.example.HelloService">
+        <constructor-arg name="message" ref="msg"/>
+<!--        <property name="message" value="Hello from XML Configuration!!!"/>-->
+    </bean>
+
+    <bean id="upi" class="org.example.paymentService.UpiPaymentService"></bean>
+    <bean id="cc" class="org.example.paymentService.CreditCardService"></bean>
+    <bean id="db" class="org.example.paymentService.DebitCardService"></bean>
+
+    <bean id="em" class="org.example.notificationService.EmailService"></bean>
+    <bean id="ms" class="org.example.notificationService.MessangerService"></bean>
+    <bean id="wh" class="org.example.notificationService.WhatsappService"></bean>
+
+    <bean id="expTra" class="org.example.ExpenseTracker"></bean>
+</beans>
